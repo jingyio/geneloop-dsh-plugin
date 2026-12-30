@@ -1,0 +1,63 @@
+{
+  "name": "@geneloop/dsh-plugin",
+  "version": "0.7.3",
+  "description": "Generic 0-LLM partial-folding and zero-schema tool-continuation plugins for @deepseek-ai/dsh.",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "dsh",
+    "geneloop",
+    "self-improving-agent",
+    "tool-continuation",
+    "partial-fold"
+  ],
+  "author": "GeneLoop",
+  "homepage": "https://geneloop.ai/plugin.html",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jingyio/geneloop-dsh-plugin.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jingyio/geneloop-dsh-plugin/issues"
+  },
+  "license": "SEE LICENSE IN LICENSE",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "type": "module",
+  "main": "./dist/index.mjs",
+  "exports": {
+    ".": "./dist/index.mjs",
+    "./partial-fold": "./dist/partial-fold.mjs",
+    "./tool-continuation": "./dist/plugin.mjs",
+    "./geneloop-dsh-plugin.patch.yml": "./geneloop-dsh-plugin.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "defaultVersion": "0.4.0-rc.2",
+    "bundle": {
+      "patch": "./geneloop-dsh-plugin.patch.yml"
+    }
+  },
+  "bin": {
+    "geneloop": "./bin/setup.mjs",
+    "geneloop-learn": "./bin/geneloop-learn.mjs"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh": ">=0.1.7-0 <1.0.0-0",
+    "@deepseek-ai/dsh-llm": ">=0.1.7-0 <1.0.0-0"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-llm": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": "^24.22.3 || >=26.13.1",
+    "dsh": ">=0.1.7-0 <1.0.0-0"
+  }
+}

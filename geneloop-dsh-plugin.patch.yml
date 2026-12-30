@@ -1,0 +1,17 @@
+# GeneLoop generic DSH plugins v0.7.3 (verified on @deepseek-ai/dsh 0.4.0-rc.2; compatible with >=0.1.7-0 <1.0.0-0)
+# Automatic learning is local by default. Optional manual overrides:
+#   GENELOOP_TOOL_CONTINUATION_PLAN=/path/to/tool-continuation-plan.json
+#   GENELOOP_PARTIAL_FOLD_PLAN=/path/to/partial-fold-plan.json
+- insert:
+    - id: geneloop-partial-fold
+      name: "@geneloop/dsh-plugin/partial-fold"
+      config:
+        allowMissingPlan: true
+        readOnlyHostMount: true
+        standalonePlugin: true
+    - id: geneloop-tool-continuation
+      name: "@geneloop/dsh-plugin/tool-continuation"
+      config:
+        allowMissingPlan: true
+        resetSeenOnUserTurn: true
+        standalonePlugin: true
