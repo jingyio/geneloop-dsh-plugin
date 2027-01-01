@@ -1,6 +1,6 @@
 {
   "name": "@geneloop/dsh-plugin",
-  "version": "0.7.3",
+  "version": "0.8.1",
   "description": "Generic 0-LLM partial-folding and zero-schema tool-continuation plugins for @deepseek-ai/dsh.",
   "keywords": [
     "dsh-plugin",
@@ -9,7 +9,10 @@
     "geneloop",
     "self-improving-agent",
     "tool-continuation",
-    "partial-fold"
+    "partial-fold",
+    "learning",
+    "reuse",
+    "automation"
   ],
   "author": "GeneLoop",
   "homepage": "https://geneloop.ai/plugin.html",
@@ -29,6 +32,7 @@
   "main": "./dist/index.mjs",
   "exports": {
     ".": "./dist/index.mjs",
+    "./client": "./dist/client.js",
     "./partial-fold": "./dist/partial-fold.mjs",
     "./tool-continuation": "./dist/plugin.mjs",
     "./geneloop-dsh-plugin.patch.yml": "./geneloop-dsh-plugin.patch.yml",
@@ -36,6 +40,13 @@
   },
   "dsh": {
     "defaultVersion": "0.4.0-rc.2",
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-connection",
+        "@deepseek-ai/dsh-client-ui-slots"
+      ]
+    },
     "bundle": {
       "patch": "./geneloop-dsh-plugin.patch.yml"
     }
